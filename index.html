@@ -1,0 +1,420 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amaiah Celestine's 1st Birthday Invitation</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts for Fairy Script & Elegant Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(253, 244, 245, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e9d5ff;
+      border-radius: 10px;
+    }
+
+    /* Font classes */
+    .font-fairy {
+      font-family: 'Great Vibes', cursive;
+    }
+    .font-calligraphy {
+      font-family: 'Pinyon Script', cursive;
+    }
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+    .font-sans-clean {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Watercolor Background Animation */
+    .watercolor-bg {
+      background: linear-gradient(135deg, #fae8ff 0%, #fdf2f8 35%, #ecfdf5 70%, #fffbeb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .float-element {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    .pulse-element {
+      animation: pulseSoft 4s ease-in-out infinite;
+    }
+
+    /* 3D Envelope Animations & Transitions */
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      background: #fdf2f8; /* Soft pink base */
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      transition: transform 1.2s ease-in-out;
+    }
+
+    /* Flap fold transition */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-top: 120px solid #fbcfe8; /* Flap matches base accent */
+      transform-origin: top;
+      transition: transform 0.8s ease-in-out, z-index 0.2s 0.4s;
+      z-index: 4;
+    }
+
+    .envelope-flap.open {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Letter inside envelope */
+    .envelope-letter {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      height: 180px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      z-index: 2;
+      transition: transform 1s ease-in-out;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid #f5d0fe;
+    }
+
+    .envelope-letter.slide-up {
+      transform: translateY(-160px) scale(1.05);
+      z-index: 5;
+    }
+
+    /* Envelope Sides */
+    .envelope-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid #fae8ff; /* Lavender-pink tone */
+      border-top: 110px solid transparent;
+      border-bottom: 110px solid transparent;
+      border-radius: 0 0 0 16px;
+      z-index: 3;
+    }
+
+    .envelope-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-right: 160px solid #fae8ff;
+      border-top: 110px solid transparent;
+      border-bottom: 110px solid transparent;
+      border-radius: 0 0 16px 0;
+      z-index: 3;
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-bottom: 120px solid #fdf2f8;
+      border-radius: 0 0 16px 16px;
+      z-index: 3;
+    }
+
+    /* Shimmer effect for gold */
+    .gold-shimmer {
+      background: linear-gradient(90deg, #dfb76c 0%, #fcf3cd 50%, #dfb76c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+  </style>
+</head>
+<body class="watercolor-bg font-sans-clean text-slate-700 min-h-screen overflow-x-hidden relative">
+
+  <!-- Sparkle Particle Canvas -->
+  <canvas id="sparkleCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-30"></canvas>
+
+  <!-- Ambient Sound Controls & Top Bar -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button id="musicToggle" class="bg-white/80 backdrop-blur-md border border-pink-200 p-3 rounded-full shadow-lg hover:bg-pink-50 transition-all group flex items-center justify-center" title="Toggle Magical Music">
+      <svg id="musicOnIcon" class="w-5 h-5 text-pink-500 group-hover:scale-110 transition-transform animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg>
+      <svg id="musicOffIcon" class="w-5 h-5 text-slate-400 hidden group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- INTRO ENVELOPE OVERLAY -->
+  <div id="envelopeScreen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 bg-slate-950/50 backdrop-blur-md transition-opacity duration-1000">
+    
+    <div class="text-center mb-8 max-w-sm px-4">
+      <h2 class="font-serif-elegant text-2xl tracking-wider text-pink-100 mb-2 drop-shadow-md">A Message from the Forest Meadow</h2>
+      <p class="text-xs text-pink-200/80 font-sans-clean leading-relaxed">
+        We have woven a letter of light and dreams. <br>Tap the golden seal to summon the opening magic!
+      </p>
+    </div>
+
+    <!-- 3D Envelope Wrapper -->
+    <div class="envelope-wrapper relative float-element">
+      <div id="envelope" class="envelope">
+        <!-- Flap -->
+        <div id="envelopeFlap" class="envelope-flap"></div>
+        
+        <!-- Sides -->
+        <div class="envelope-left"></div>
+        <div class="envelope-right"></div>
+        
+        <!-- Letter popping up inside -->
+        <div id="envelopeLetter" class="envelope-letter">
+          <div class="text-center space-y-1">
+            <p class="font-calligraphy text-2xl text-purple-900 leading-none">Amaiah Celestine</p>
+            <p class="text-[9px] uppercase tracking-widest text-pink-500 font-bold">is turning one</p>
+            <div class="w-8 h-px bg-pink-200 mx-auto my-1"></div>
+            <p class="text-[8px] text-slate-400 italic font-serif-elegant">Glitter, Giggles & Magic</p>
+          </div>
+        </div>
+
+        <!-- Bottom pocket flap -->
+        <div class="envelope-bottom"></div>
+
+        <!-- Magical Wax Seal Button (Floating above everything) -->
+        <div id="waxSeal" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer group" onclick="openInvitationSequence()">
+          <div class="absolute inset-0 bg-yellow-400 rounded-full blur-md opacity-45 group-hover:opacity-80 transition-opacity"></div>
+          
+          <div class="relative bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-300 text-amber-950 w-20 h-20 rounded-full shadow-lg border-2 border-white/60 flex flex-col items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300">
+            <span class="font-calligraphy text-2xl font-bold -mb-1">A</span>
+            <span class="text-[7px] uppercase tracking-widest font-extrabold text-amber-900">Break Seal</span>
+            
+            <!-- Whimsical subtle wings on the seal -->
+            <svg class="absolute -left-6 top-5 w-6 h-10 text-pink-100/90 -rotate-12 pointer-events-none" fill="currentColor" viewBox="0 0 100 150">
+              <path d="M100,50 C60,20 10,20 10,70 C10,110 50,110 100,120 Z"/>
+            </svg>
+            <svg class="absolute -right-6 top-5 w-6 h-10 text-pink-100/90 scale-x-[-1] rotate-12 pointer-events-none" fill="currentColor" viewBox="0 0 100 150">
+              <path d="M100,50 C60,20 10,20 10,70 C10,110 50,110 100,120 Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <span class="inline-block px-4 py-1.5 bg-pink-900/30 backdrop-blur-sm rounded-full border border-pink-500/20 text-[10px] text-pink-200 font-semibold uppercase tracking-widest animate-pulse">
+        🔊 Magic Audio Synthesizer Armed
+      </span>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main id="mainInvite" class="max-w-2xl mx-auto px-4 py-8 md:py-16 hidden opacity-0 transition-opacity duration-1000 relative z-10">
+    
+    <!-- Magical Card container -->
+    <div class="bg-white/80 backdrop-blur-xl rounded-[2.5rem] shadow-2xl border-4 border-double border-pink-200/60 overflow-hidden relative p-6 md:p-12">
+      
+      <!-- Whimsical Corner Wildflowers (SVGs) -->
+      <div class="absolute top-0 left-0 w-24 h-24 pointer-events-none opacity-80">
+        <svg viewBox="0 0 100 100" class="w-full h-full fill-pink-300">
+          <path d="M0,0 C30,10 50,40 40,70 C30,60 10,30 0,0 Z" />
+          <circle cx="20" cy="20" r="5" class="fill-yellow-400" />
+          <circle cx="35" cy="35" r="4" class="fill-purple-400" />
+          <circle cx="10" cy="40" r="6" class="fill-teal-300" />
+        </svg>
+      </div>
+      <div class="absolute top-0 right-0 w-24 h-24 pointer-events-none opacity-80 scale-x-[-1]">
+        <svg viewBox="0 0 100 100" class="w-full h-full fill-purple-300">
+          <path d="M0,0 C30,10 50,40 40,70 C30,60 10,30 0,0 Z" />
+          <circle cx="20" cy="20" r="5" class="fill-yellow-400" />
+          <circle cx="35" cy="35" r="4" class="fill-pink-400" />
+          <circle cx="10" cy="40" r="6" class="fill-teal-300" />
+        </svg>
+      </div>
+
+      <!-- Whimsical Mushroom Decor in Bottom Corners -->
+      <div class="absolute bottom-4 left-4 w-16 h-20 opacity-70 float-element hidden md:block">
+        <svg viewBox="0 0 100 120" class="w-full h-full">
+          <!-- Big Mushroom -->
+          <path d="M20,60 C20,30 80,30 80,60 L70,60 C70,45 30,45 30,60 Z" class="fill-pink-400" />
+          <path d="M40,60 L40,100 C40,105 60,105 60,100 L60,60 Z" class="fill-amber-100" />
+          <circle cx="35" cy="45" r="4" class="fill-white" />
+          <circle cx="50" cy="40" r="5" class="fill-white" />
+          <circle cx="65" cy="48" r="4" class="fill-white" />
+        </svg>
+      </div>
+      <div class="absolute bottom-4 right-4 w-16 h-20 opacity-70 float-element hidden md:block" style="animation-delay: -3s;">
+        <svg viewBox="0 0 100 120" class="w-full h-full">
+          <!-- Lavender/Blue Mushroom -->
+          <path d="M20,60 C20,30 80,30 80,60 L70,60 C70,45 30,45 30,60 Z" class="fill-purple-400" />
+          <path d="M40,60 L40,100 C40,105 60,105 60,100 L60,60 Z" class="fill-amber-100" />
+          <circle cx="35" cy="45" r="4" class="fill-white" />
+          <circle cx="50" cy="40" r="5" class="fill-white" />
+          <circle cx="65" cy="48" r="4" class="fill-white" />
+        </svg>
+      </div>
+
+      <!-- Main Header / Intro Wordings -->
+      <div class="text-center mt-6">
+        <div class="inline-flex items-center gap-1 text-xs font-semibold tracking-widest text-pink-500 uppercase bg-pink-50 px-4 py-1.5 rounded-full border border-pink-100 mb-4">
+          <span class="animate-pulse">✨</span> Welcome to the Fairy Realm <span class="animate-pulse">✨</span>
+        </div>
+        
+        <!-- Enchanting Intro Phrase -->
+        <p class="font-serif-elegant italic text-slate-600 text-lg md:text-xl max-w-lg mx-auto leading-relaxed px-4">
+          "With a sprinkle of stardust <br class="hidden sm:inline">and a wish come true,"
+        </p>
+        
+        <h1 class="font-fairy text-6xl md:text-7xl lg:text-8xl my-4 text-purple-950 px-2 drop-shadow-sm select-none">
+          <span class="gold-shimmer font-bold block">Amaiah Celestine</span>
+          <span class="text-3xl md:text-4xl block font-serif-elegant italic text-pink-400 mt-2 font-normal">is turning One</span>
+        </h1>
+        
+        <p class="font-serif-elegant italic text-slate-600 text-lg md:text-xl max-w-lg mx-auto leading-relaxed px-4">
+          "and we want to celebrate with you!"
+        </p>
+      </div>
+
+      <!-- PHOTO SECTION: Featured baby picture -->
+      <div class="my-10 relative flex flex-col items-center">
+        <!-- Golden Fairy Wings SVG behind picture -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <svg class="w-80 h-80 opacity-45 pulse-element text-pink-200" fill="currentColor" viewBox="0 0 200 200">
+            <!-- Left Wing -->
+            <path d="M100,100 C60,40 10,30 20,80 C25,105 60,110 100,120 C70,140 40,165 50,180 C65,190 95,145 100,100 Z" />
+            <!-- Right Wing -->
+            <path d="M100,100 C140,40 190,30 180,80 C175,105 140,110 100,120 C130,140 160,165 150,180 C135,190 105,145 100,100 Z" />
+          </svg>
+        </div>
+
+        <!-- The Photo Frame -->
+        <div class="relative w-64 h-80 md:w-72 md:h-96 rounded-full border-8 border-double border-amber-300 shadow-2xl overflow-hidden bg-gradient-to-tr from-pink-100 to-purple-100 p-1 flex items-center justify-center group">
+          <div class="w-full h-full rounded-full overflow-hidden bg-white/40 flex items-center justify-center relative">
+            <img id="babyPhoto" src="1000047172.png" alt="Birthday Fairy Amaiah Celestine" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="handleImageError()">
+            <!-- Floral Frame overlay effect -->
+            <div class="absolute inset-0 border-[6px] border-white/30 rounded-full pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- Optional Photo Customizer (for testing and local use) -->
+        <div class="mt-4 z-20 text-center">
+          <label for="customPhotoUpload" class="text-[11px] text-purple-600 bg-purple-50 border border-purple-200/60 rounded-full px-3 py-1 hover:bg-purple-100 transition-colors cursor-pointer inline-flex items-center gap-1 shadow-sm">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Change Photo Preview
+          </label>
+          <input type="file" id="customPhotoUpload" accept="image/*" class="hidden" onchange="previewCustomImage(event)">
+        </div>
+      </div>
+
+      <!-- COUNTDOWN TIMER -->
+      <div class="mb-12 bg-gradient-to-r from-pink-50 via-purple-50 to-emerald-50 rounded-2xl p-6 border border-pink-100/50 text-center shadow-inner relative overflow-hidden">
+        <h3 class="text-xs uppercase tracking-widest font-bold text-slate-500 mb-3">Countdown to the Magic</h3>
+        <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto text-center">
+          <div class="bg-white/80 rounded-lg p-2 border border-pink-100">
+            <span id="countdownDays" class="block font-serif-elegant text-2xl md:text-3xl font-bold text-purple-950">00</span>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Days</span>
+          </div>
+          <div class="bg-white/80 rounded-lg p-2 border border-pink-100">
+            <span id="countdownHours" class="block font-serif-elegant text-2xl md:text-3xl font-bold text-purple-950">00</span>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Hours</span>
+          </div>
+          <div class="bg-white/80 rounded-lg p-2 border border-pink-100">
+            <span id="countdownMinutes" class="block font-serif-elegant text-2xl md:text-3xl font-bold text-purple-950">00</span>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Mins</span>
+          </div>
+          <div class="bg-white/80 rounded-lg p-2 border border-pink-100">
+            <span id="countdownSeconds" class="block font-serif-elegant text-2xl md:text-3xl font-bold text-purple-950">00</span>
+            <span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTY DETAILS GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        
+        <!-- WHEN CARD -->
+        <div class="bg-white/90 border border-pink-100/80 rounded-2xl p-6 hover:shadow-md transition-shadow relative overflow-hidden group">
+          <div class="absolute -right-6 -bottom-6 w-16 h-16 bg-pink-100/40 rounded-full group-hover:scale-110 transition-transform"></div>
+          <div class="flex items-start gap-4">
+            <div class="bg-pink-100 text-pink-600 p-3 rounded-xl">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-serif-elegant text-lg font-bold text-slate-800 mb-1">When</h4>
+              <p class="text-sm font-semibold text-purple-950">Friday, June 26, 2026</p>
+              <p class="text-xs text-slate-500 mt-1">Starting promptly at 3:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHERE CARD -->
+        <div class="bg-white/90 border border-pink-100/80 rounded-2xl p-6 hover:shadow-md transition-shadow relative overflow-hidden group">
+          <div class="absolute -right-6 -bottom-6 w-16 h-16 bg-emerald-100/40 rounded-full group-hover:scale-110 transition-transform"></div>
+          <div class="flex items-start gap-4">
+            <div class="bg-emerald-100 text-emerald-600 p-3 rounded-xl">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-serif-elegant text-lg font-bold text-slate-800 mb-1">Where</h4>
+              <p class="text-sm font-semibold text-pur
